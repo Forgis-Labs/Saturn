@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saturn"
+version = "1.0.0"
+description = "Saturn: time-series foundation models for physical systems (Saturn-1M, Saturn-10M, Saturn-20M), architecture and inference"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.34",
+]
+
+[project.scripts]
+saturn-embed = "saturn.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=7", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = ["saturn"]
+
+[tool.setuptools.package-data]
+saturn = ["models.env"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
